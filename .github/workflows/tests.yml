@@ -76,7 +76,7 @@ jobs:
       - name: The systemd-creds store refuses below systemd 256 and writes nothing
         run: elixir tools/offline_ca.exs --os-check
   offline-ca-macos:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
