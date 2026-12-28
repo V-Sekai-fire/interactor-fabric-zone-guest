@@ -44,10 +44,8 @@ jobs:
           .pixi/envs/default/bin/clang++ --version | head -1
       - name: Cross-build the four guests
         run: |
-          cmake -S fabric-zone -B build -G Ninja \
-            -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/sysroot/toolchain.cmake" \
-            -DGUEST_RUNTIME_ROOT="$GITHUB_WORKSPACE/guest-runtime"
-          cmake --build build
+          RISCV64_SYSROOT="$GITHUB_WORKSPACE/sysroot" GUEST_RUNTIME_ROOT="$GITHUB_WORKSPACE/guest-runtime" \
+            fabric-zone/tools/build.sh --out "$GITHUB_WORKSPACE/out"
           ls -l fabric-zone/project/*.elf
       - name: mm.elf, pinned, for the mm gate
         run: |
@@ -67,6 +65,13 @@ jobs:
         with:
           name: guests-${{ github.sha }}
           path: fabric-zone/project/*.elf
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guest-elf-double-${{ github.sha }}
+          path: |
+            out/*.elf
+            out/*.elf.*.txt
           if-no-files-found: error
 
   gate:
@@ -125,3 +130,22 @@ jobs:
         with:
           name: gate-mm-${{ github.sha }}
           path: build/gates/*.txt
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build, gate, gate-mm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: guest-elf-*-${{ github.sha }}
+          path: elfs
+          merge-multiple: true
+      - name: The release, tagged with the commit's Go pseudo-version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/release.sh elfs
