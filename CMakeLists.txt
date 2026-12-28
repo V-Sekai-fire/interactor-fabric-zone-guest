@@ -16,9 +16,9 @@ if(NOT FZ_NATIVE)
 	# The org's other guests load without the V extension, and a guest keeps .symtab (--strip-debug).
 	set(SANDBOX_RISCV_EXT_V OFF CACHE BOOL "Enable RISC-V V (vector) extension")
 	set(STRIPPED ON CACHE BOOL "Strip debug sections with --strip-debug")
-	# GUEST_RUNTIME_ROOT names a contract-guest-runtime checkout, the org's shared guest recipe (CI
+	# GUEST_RUNTIME_ROOT names a contract-runtime-guest checkout, the org's shared guest recipe (CI
 	# uses it). Without one the vendored copy of the same sandbox API builds the guests.
-	set(GUEST_RUNTIME_ROOT "" CACHE PATH "A contract-guest-runtime checkout")
+	set(GUEST_RUNTIME_ROOT "" CACHE PATH "A contract-runtime-guest checkout")
 	if(GUEST_RUNTIME_ROOT)
 		include(${GUEST_RUNTIME_ROOT}/cmake/guest_runtime.cmake)
 	else()
