@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this code, cite it as below.
-title: interactor-fabric-zone
+title: interactor-fabric-zone-guest
 abstract: >-
   The fabric's zones, CA, transport and casync assets as godot-sandbox guest ELFs. src/zone and src/casync port
   entities-godot's modules/multiplayer_fabric and modules/multiplayer_fabric_asset (MIT, as the engine),
@@ -8,7 +8,7 @@ abstract: >-
 authors:
   - name: K. S. Ernest (iFire) Lee
 license: MIT
-repository-code: https://github.com/V-Sekai-fire/interactor-fabric-zone
+repository-code: https://github.com/V-Sekai-fire/interactor-fabric-zone-guest
 references:
   - type: software
     title: entities-godot (modules/multiplayer_fabric, modules/multiplayer_fabric_asset, core/math/predictive_bvh_adapter.h)
