@@ -29,7 +29,7 @@ jobs:
       - name: The riscv64 sysroot and the shared guest runtime
         run: |
           git clone -q --depth 1 https://github.com/V-Sekai-fire/repository-riscv64-sysroot sysroot
-          git clone -q --depth 1 https://github.com/V-Sekai-fire/contract-guest-runtime guest-runtime
+          git clone -q --depth 1 https://github.com/V-Sekai-fire/contract-runtime-guest guest-runtime
           git -C sysroot log -1 --format='sysroot %H'
           git -C guest-runtime log -1 --format='guest-runtime %H'
       - uses: prefix-dev/setup-pixi@v0.9.3
